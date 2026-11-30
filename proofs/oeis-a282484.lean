@@ -19,13 +19,13 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a282484.main) := by
   -- from here on the sequence is an arbitrary function `f`
   generalize a = f at hgf hX
   -- expand both polynomials into monomials
-  have el : ∀ S : PowerSeries ℤ, S * (((1 - X) * (1 + X) * (1 - 2 * X) * (1 + 2 * X) * (1 + 4 * X ^ 2))) =
-      C (1 : ℤ) * (S * X ^ 0) + C (-1 : ℤ) * (S * X ^ 2) + C (-16 : ℤ) * (S * X ^ 4) + C (16 : ℤ) * (S * X ^ 6) := by
+  have el : ∀ S : PowerSeries ℤ, S * ((1 - X) * (1 + X) * (1 - 2 * X) * (1 + 2 * X) * (1 + 4 * X ^ 2)) =
+      S + C (-1) * (S * X ^ 2) + C (-16) * (S * X ^ 4) + C (16) * (S * X ^ 6) := by
     intro S
     simp only [map_neg, map_one, map_ofNat]
     ring
-  have er : (((1 + 3 * X + 5 * X ^ 2 + 12 * X ^ 3 + 2 * X ^ 4 - X ^ 5 - 5 * X ^ 6 + 8 * X ^ 10 : PowerSeries ℤ)) : PowerSeries ℤ) =
-      (X ^ 0 : PowerSeries ℤ) * C (1 : ℤ) + (X ^ 1 : PowerSeries ℤ) * C (3 : ℤ) + (X ^ 2 : PowerSeries ℤ) * C (5 : ℤ) + (X ^ 3 : PowerSeries ℤ) * C (12 : ℤ) + (X ^ 4 : PowerSeries ℤ) * C (2 : ℤ) + (X ^ 5 : PowerSeries ℤ) * C (-1 : ℤ) + (X ^ 6 : PowerSeries ℤ) * C (-5 : ℤ) + (X ^ 10 : PowerSeries ℤ) * C (8 : ℤ) := by
+  have er : ((1 + 3 * X + 5 * X ^ 2 + 12 * X ^ 3 + 2 * X ^ 4 - X ^ 5 - 5 * X ^ 6 + 8 * X ^ 10 : PowerSeries ℤ)) =
+      (C (1) : PowerSeries ℤ) + (X ^ 1 * C (3) : PowerSeries ℤ) + (X ^ 2 * C (5) : PowerSeries ℤ) + (X ^ 3 * C (12) : PowerSeries ℤ) + (X ^ 4 * C (2) : PowerSeries ℤ) + (X ^ 5 * C (-1) : PowerSeries ℤ) + (X ^ 6 * C (-5) : PowerSeries ℤ) + (X ^ 10 * C (8) : PowerSeries ℤ) := by
     simp only [map_neg, map_one, map_ofNat]
     ring
   rw [el, er] at hgf
@@ -34,57 +34,57 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a282484.main) := by
     have h := congrArg (coeff 0) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp at h
-    first | omega
+    omega
   have v1 : f 1 = 3 := by
     have h := congrArg (coeff 1) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp at h
-    first | omega
+    omega
   have v2 : f 2 = 6 := by
     have h := congrArg (coeff 2) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v0] at h
-    first | omega
+    omega
   have v3 : f 3 = 15 := by
     have h := congrArg (coeff 3) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v1] at h
-    first | omega
+    omega
   have v4 : f 4 = 24 := by
     have h := congrArg (coeff 4) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v0, v2] at h
-    first | omega
+    omega
   have v5 : f 5 = 62 := by
     have h := congrArg (coeff 5) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v1, v3] at h
-    first | omega
+    omega
   have v6 : f 6 = 99 := by
     have h := congrArg (coeff 6) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v0, v2, v4] at h
-    first | omega
+    omega
   have v7 : f 7 = 254 := by
     have h := congrArg (coeff 7) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v1, v3, v5] at h
-    first | omega
+    omega
   have v8 : f 8 = 387 := by
     have h := congrArg (coeff 8) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v2, v4, v6] at h
-    first | omega
+    omega
   have v9 : f 9 = 1006 := by
     have h := congrArg (coeff 9) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v3, v5, v7] at h
-    first | omega
+    omega
   have v10 : f 10 = 1595 := by
     have h := congrArg (coeff 10) hgf
     simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
     simp [v4, v6, v8] at h
-    first | omega
+    omega
   -- the claimed recurrence at `n = 10` contradicts these values
-  have hr := hX 10 (by first | decide )
+  have hr := hX 10 (by decide)
   norm_num [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10] at hr
